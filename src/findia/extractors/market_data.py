@@ -33,7 +33,9 @@ class PriceExtractor:
         E.g., 'RELIANCE' -> 'RELIANCE.NS', 'TCS.NS' -> 'TCS.NS'
         """
         ticker = ticker.strip().upper()
-        if not (ticker.endswith(".NS") or ticker.endswith(".BO")):
+        # if (ticker == "^NSEI"):
+        #     return f"{ticker}"
+        # if not (ticker.endswith(".NS") or ticker.endswith(".BO")):
             return f"{ticker}.{exchange}"
         return ticker
 
@@ -145,26 +147,26 @@ if __name__ == "__main__":
     exporter = DataExporter(output_dir="data")
 
     # Test 1: Single Company Daily OHLCV Data
-    single_ticker = "RELIANCE"
-    print(f"\n[Test 1] Extracting Daily OHLCV for '{single_ticker}' (Last 1 Year)...")
-    df_single = extractor.fetch_ohlcv(tickers=single_ticker, interval="1d", period="1y")
+    # single_ticker = "RELIANCE"
+    # print(f"\n[Test 1] Extracting Daily OHLCV for '{single_ticker}' (Last 1 Year)...")
+    # df_single = extractor.fetch_ohlcv(tickers=single_ticker, interval="1d", period="1y")
 
-    print("\nDataFrame Shape:", df_single.shape)
-    print("Sample Output:")
-    print(df_single.head(3))
+    # print("\nDataFrame Shape:", df_single.shape)
+    # print("Sample Output:")
+    # print(df_single.head(3))
 
-    # Export Test 1 to Excel
-    file_path_single = exporter.to_excel(
-        df=df_single, 
-        filename="reliance_daily_price.xlsx", 
-        group_by_ticker=False
-    )
-    print(f"Saved Single Ticker Excel to: {file_path_single.resolve()}")
+    # # Export Test 1 to Excel
+    # file_path_single = exporter.to_excel(
+    #     df=df_single, 
+    #     filename="reliance_daily_price.xlsx", 
+    #     group_by_ticker=False
+    # )
+    # print(f"Saved Single Ticker Excel to: {file_path_single.resolve()}")
 
     # Test 2: Multiple Companies Weekly OHLCV Data
-    multi_tickers = ["TCS", "INFY", "HDFCBANK"]
+    multi_tickers = ["BHARTIARTL","RELIANCE","^NSEI"]
     print(f"\n[Test 2] Extracting Weekly OHLCV for Multi-Tickers {multi_tickers}...")
-    df_multi = extractor.fetch_ohlcv(tickers=multi_tickers, interval="1wk", period="6mo")
+    df_multi = extractor.fetch_ohlcv(tickers=multi_tickers, interval="1wk", period="5y")
 
     print("\nDataFrame Shape:", df_multi.shape)
     print("Sample Output:")

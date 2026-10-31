@@ -30,7 +30,7 @@ from findia import (
 from findia.transform.stock import StockAnalytics
 
 
-def run_pipeline(ticker: str = "FIEMIND", benchmark_index: str = "NIFTY_500"):
+def run_pipeline(ticker: str = "GVT&D", benchmark_index: str = "NIFTY_500"):
     print(f"\n==================================================")
     print(f"   Starting Full FinDia Analysis for: {ticker}")
     print(f"==================================================")
@@ -54,13 +54,13 @@ def run_pipeline(ticker: str = "FIEMIND", benchmark_index: str = "NIFTY_500"):
     # 2a. Annual Fundamentals Extraction - Abridged
     print(f"\n[2/6] Extracting Annual Financials -- Abridged (Screener.in)...")
     annual_engine = ScreenerAnnualEngine()
-    annual_engine.export_to_excel(ticker=ticker, output_dir=output_dir)
+    annual_engine.export_to_excel(ticker=ticker, reporting_level="consolidated", output_dir=output_dir)
     print(f"      Successfully saved Abridged Annual Statements.")
 
     # 2b. Annual Fundamentals Extraction (Full Level 2)
     print(f"\n[2b/8] Extracting Annual Financials - FULL Level 2 (Playwright Render)...")
     annual_full_engine = ScreenerAnnualFullEngine(headless=True)
-    annual_full_engine.export_to_excel(ticker=ticker, output_dir=output_dir)
+    annual_full_engine.export_to_excel(ticker=ticker, reporting_level="consolidated", output_dir=output_dir)
     print(f"      Successfully saved FULL Annual Statements.")
 
     # 3a. Quarterly Fundamentals Extraction - Abridged
@@ -70,10 +70,10 @@ def run_pipeline(ticker: str = "FIEMIND", benchmark_index: str = "NIFTY_500"):
     print(f"      Successfully saved Quarterly & Growth Statements - Abridged.")
 
     # 3b. Quarterly Fundamentals Extraction (Full Level 2)
-    print(f"\n[3b/8] Extracting Quarterly Financials & Shareholding - FULL Level 2 (Playwright Render)...")
-    quarterly_full_engine = ScreenerQuarterlyFullEngine(headless=True)
-    quarterly_full_engine.export_to_excel(ticker=ticker, output_dir=output_dir)
-    print(f"      Successfully saved FULL Quarterly & Shareholding Statements.")
+    # print(f"\n[3b/8] Extracting Quarterly Financials & Shareholding - FULL Level 2 (Playwright Render)...")
+    # quarterly_full_engine = ScreenerQuarterlyFullEngine(headless=True)
+    # quarterly_full_engine.export_to_excel(ticker=ticker, output_dir=output_dir)
+    # print(f"      Successfully saved FULL Quarterly & Shareholding Statements.")
 
     # 4. Multimodal Vision Extraction (Financial Statements)
     print(f"\n[4/6] Extracting Financial Statements from Images (Gemini Vision)...")
@@ -147,5 +147,5 @@ def run_pipeline(ticker: str = "FIEMIND", benchmark_index: str = "NIFTY_500"):
 
 
 if __name__ == "__main__":
-    # Test execution using FIEMIND vs NIFTY_500
-    run_pipeline(ticker="FIEMIND", benchmark_index="NIFTY_500")
+    # Test execution using GVT&D vs NIFTY_500
+    run_pipeline(ticker="GVT&D", benchmark_index="NIFTY_500")
